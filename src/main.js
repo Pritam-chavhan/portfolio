@@ -58,7 +58,7 @@ function run() {
   const lines = ['Go on, try to break my bridge.', 'One. It barely noticed.', 'Two. See the beams change colour?', 'Three. Red means close to the limit.', 'Four. It’s complaining now.', 'Five. I’d step back.', 'Six. Spreading the load, are you?', 'Seven. You’d make a good engineer.', 'Eight. Try the middle.']
   function drop(x) {
     if (broken || weights.length >= WMAX) return
-    x = clamp(x ?? (Math.random() - .5) * 5, -5.4, 5.4); x = Math.round(x / .82) * .82
+    x = clamp(x ?? (Math.random() - .5) * 2.4, -5.4, 5.4); x = Math.round(x / .82) * .82
     const h = weights.filter(w => Math.abs(w.x - x) < .4).length
     weights.push({ x, h, y: 8.5 + h, v: 0, on: false, z: 0, r: (Math.random() - .5) * .5, vr: 0, vx: 0 })
   }
@@ -172,11 +172,18 @@ function run() {
   let quality = 1; size(); addEventListener('resize', size); new ResizeObserver(() => { box = mids() }).observe(document.body)
   const cols = secs.map(s => new T.Color(s.dataset.bg)), bg = scene.background
 
-  let last = performance.now(), T0 = 0, slow = 0, active = -1, intro = calm ? 1 : 0
+  let last = performance.now(), T0 = 0, tuned = false, tried = 0, before = 0, sumT = 0, cnt = 0, active = -1, intro = calm ? 1 : 0
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; step(dt)
-    // if a machine can't keep up, draw fewer pixels
-    if (T0 > 3 && T0 < 14) { slow += dt > .03 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 40 && quality > .55) { quality -= .2; slow = 0; if (quality < .7) gl.shadowMap.enabled = false, mat.needsUpdate = true; size() } }
+    // if a machine can't keep up, draw fewer pixels; if that doesn't help, pixels weren't the problem, so put them back
+    if (T0 > 3 && !tuned && document.visibilityState === 'visible') {
+      sumT += dt; if (++cnt === 45) {
+        const avg = sumT / cnt; sumT = cnt = 0
+        if (tried && avg > before * .85) { quality = tried; tuned = true; size() }
+        else if (avg < .024 || quality < .6) tuned = true
+        else { before = avg; tried = quality; quality -= .25; size() }
+      }
+    }
   }
   function step(dt) {
     T0 += dt; const t = calm ? 2 : T0
