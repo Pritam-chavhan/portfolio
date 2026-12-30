@@ -80,9 +80,10 @@ h1{font-weight:900;font-size:clamp(3rem,6.8vw,6.6rem);line-height:.86;letter-spa
 .titleblock div:last-child{border-right:0}
 .titleblock b{display:block;color:var(--ink);font-weight:400;margin-top:2px}
 @media (max-width:760px){
-  .hero{display:block;min-height:0}
-  .hero-copy{max-width:none;padding-top:92px}
-  #bridge{position:relative;height:56vh;min-height:330px;margin-top:8px}
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .hero-copy{order:1;max-width:none;padding-top:92px}
+  #bridge{order:2;position:relative;height:52vh;min-height:320px;max-height:520px;margin-top:18px}
+  .hero-foot{order:3}
   .hero-foot{flex-direction:column;align-items:stretch;padding-top:6px}
   .controls{justify-content:flex-start}
   #readout{text-align:left}

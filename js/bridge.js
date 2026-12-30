@@ -73,6 +73,8 @@ export function bridge (canvas, { readout, calm }) {
       c.freq = snap(110 * Lmax / c.L, 110)
       if (old[i]) { c.amp = old[i].amp; c.born = old[i].born }
     })
+    // callout numbers read left to right, like a drawing
+    ;[...cables].sort((a, b) => a.bx - b.bx).forEach((c, i) => { c.no = String(i + 1).padStart(2, '0') })
   }
 
   // ---- interaction
@@ -125,7 +127,7 @@ export function bridge (canvas, { readout, calm }) {
     truck = { x: G.xL + W * .02, v: 0, born: performance.now(), passed: new Set(), max: 0 }
     readout.textContent = 'Load test running…'
   }
-  const sag = x => truck ? (G.narrow ? 5 : 9) * Math.exp(-(((x - truck.x) / (W * .09)) ** 2)) : 0
+  const sag = x => truck ? (x < G.far ? .35 : 1) * (G.narrow ? 5 : 9) * Math.exp(-(((x - truck.x) / (W * .09)) ** 2)) : 0
 
   // ---- drawing helpers
   function line (x0, y0, x1, y1) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke() }
@@ -216,7 +218,7 @@ export function bridge (canvas, { readout, calm }) {
       // anchor on the deck, with a tiny callout number
       if (k >= 1) {
         ctx.fillStyle = rgb(col, .9); ctx.beginPath(); ctx.arc(c.bx, by, 2.2, 0, 7); ctx.fill()
-        if (!narrow) text(String(i + 1).padStart(2, '0'), c.bx, by + deckH + 15, mono(9), 'rgba(180,205,255,.45)', 'center')
+        if (!narrow) text(c.no, c.bx, by + deckH + 15, mono(9), 'rgba(180,205,255,.45)', 'center')
       }
     })
     // anchors on the pylon
