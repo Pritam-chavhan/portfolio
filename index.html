@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pritam Chavhan · AI engineer and product builder</title>
+<meta name="description" content="Civil engineer turned AI product builder. Founder of KNOT, live at IIT Gandhinagar. Tensile, Mirro, Clause Finder and MedRAG. Pluck the cables of my bridge: each one is a skill.">
+<meta name="author" content="Pritam Chavhan">
+<link rel="canonical" href="https://pritamchavhan.vercel.app/">
+<meta property="og:title" content="Pritam Chavhan · AI engineer and product builder">
+<meta property="og:description" content="Civil engineer turned AI product builder. Founder of KNOT. Pluck the cables of my bridge: each one is a skill.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pritamchavhan.vercel.app/">
+<meta property="og:image" content="https://pritamchavhan.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1C45">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/overpass-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pritam Chavhan","url":"https://pritamchavhan.vercel.app/","jobTitle":"AI engineer and product builder","alumniOf":["IIT Gandhinagar","Thakur College of Engineering and Technology"],"sameAs":["https://www.linkedin.com/in/pritam-chavhan-8581b6421","https://github.com/Pritam-chavhan"]}</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="top" id="top-bar">
+  <a class="brand" href="#top" aria-label="Pritam Chavhan, back to the top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FFB627"/><path d="M4 24h24M19 6v18M19 7 7 24M19 10l-8 14M19 13l-4 11M19 7l8 17M19 11l5 13" stroke="#0A1C45" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <span>Pritam Chavhan</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#work"><b>01</b>Work</a>
+    <a href="#team"><b>02</b>Team</a>
+    <a href="#history"><b>03</b>Experience</a>
+    <a href="#skills"><b>04</b>Skills</a>
+    <a href="#contact"><b>05</b>Contact</a>
+    <button class="pill" id="quick" type="button">30-second version</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="name">
+  <canvas id="bridge" role="img" aria-label="A cable-stayed bridge drawn like an engineering drawing. It spans from civil engineering to AI products. Each stay cable is a skill, and you can pluck the cables with your cursor."></canvas>
+  <div class="hero-copy">
+    <p class="eyebrow mono">Sheet 00 · General arrangement</p>
+    <h1 id="name">Pritam<br>Chavhan</h1>
+    <p class="role">AI Engineer · GenAI Developer · Technical Product Builder</p>
+    <p class="lead">I trained as a civil engineer, so I build AI the way bridges get built: <b>find where it breaks, then make it hold.</b> Founder of <b>KNOT</b>, live at IIT Gandhinagar, where I'm studying AI, ML and agentic AI.</p>
+    <div class="links">
+      <a class="btn" href="#work">See what I've built</a>
+      <a class="btn ghost" href="mailto:pritam14chavhan@gmail.com">Email me</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <p class="hint mono"><i aria-hidden="true"></i><span id="hint">Sweep your cursor across the cables. Each one is a skill.</span></p>
+    <div>
+      <div class="controls">
+        <button id="sound" type="button" aria-pressed="false">Sound off</button>
+        <button id="load" type="button">Run a load test</button>
+      </div>
+      <p id="readout" class="mono" role="status" aria-live="polite"></p>
+    </div>
+    <div class="titleblock" aria-hidden="true">
+      <div>Drawn<b>P. Chavhan</b></div>
+      <div>Scale<b>1 : 1</b></div>
+      <div>Sheet<b>00 of 05</b></div>
+      <div>Rev<b id="rev">Dec 2026</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="loads" aria-label="Results at a glance">
+  <ul>
+    <li><strong><em>Live</em></strong><span>KNOT, my campus app, in use at IIT Gandhinagar</span></li>
+    <li><strong>63→<em>84%</em></strong><span>right clause in the top five, Clause Finder</span></li>
+    <li><strong><em>13</em>/13</strong><span>test questions answered from the right page, MedRAG</span></li>
+    <li><strong><em>0</em>/240</strong><span>fraud messages missed by our bank triage model</span></li>
+    <li><strong>−<em>66%</em></strong><span>operational workload after I automated onboarding at Intervue</span></li>
+    <li><strong>#<em>7</em></strong><span>in India at the MeitY product hackathon</span></li>
+  </ul>
+</section>
+
+<!-- ============ 01 WORK ============ -->
+<section class="sheet" id="work" aria-labelledby="work-h">
+  <div class="sheet-head rise">
+    <p class="sheet-no">SHEET<b>01</b></p>
+    <h2 id="work-h">Things I built, and tested until they held</h2>
+    <p>Every project here is mine end to end: the problem, the product decisions, the code and the testing. Each drawing below works. Try them.</p>
+  </div>
+
+  <!-- KNOT -->
+  <article class="work rise" id="knot" aria-labelledby="knot-h">
+    <div class="copy">
+      <p class="tag mono"><span class="id">S-01</span><span>Founder · product, design, code</span><span class="live">Live</span></p>
+      <h3 id="knot-h">KNOT</h3>
+      <p class="say">Everything happening on campus, and everyone in it, in one app.</p>
+      <p>Students at IIT Gandhinagar kept missing events buried in campus email. KNOT reads that inbox, turns emails into events and shows who's going, so people can meet at them. Profiles link to LinkedIn, GitHub and Instagram, and there's chat, plans, bus times, mess menus and a live campus map.</p>
+      <p>The hard part was trust. <b>When the AI isn't sure what an email means, it doesn't guess. It sends it to a person.</b></p>
+      <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>LLM pipeline</li><li>PWA</li></ul>
+      <div class="links"><a class="btn" href="https://knot-tau.vercel.app">Open KNOT</a><a class="txt" href="https://github.com/Pritam-chavhan/knot-showcase">Read how I built it</a></div>
+    </div>
+    <figure class="fig">
+      <div class="knot-fig">
+        <div>
+          <div class="phone" id="phone">
+            <img class="on" src="/assets/img/knot1.webp" alt="KNOT home screen: next bus, tonight's mess menu and events with how many people are going" width="560" height="1210">
+            <img src="/assets/img/knot2.webp" alt="A student profile in KNOT with links to GitHub, Instagram and LinkedIn" width="560" height="1210" loading="lazy">
+            <img src="/assets/img/knot3.webp" alt="KNOT events feed" width="560" height="1210" loading="lazy">
+            <img src="/assets/img/knot4.webp" alt="Another KNOT screen" width="560" height="1210" loading="lazy">
+          </div>
+          <div class="screens" id="screens" aria-label="Choose a screen"></div>
+        </div>
+        <div class="pipe" aria-label="How KNOT turns campus email into events">
+          <div class="stage"><span class="mono">1 · Campus inbox</span><div class="lane" id="lane-in"></div></div>
+          <div class="stage"><span class="mono">2 · AI reads it</span><div class="gate"><span class="mono" id="conf-l">confidence</span><span class="bar"><i id="conf"></i></span></div></div>
+          <div class="stage"><span class="mono">3a · Sure: published</span><div class="lane" id="lane-ev"></div></div>
+          <div class="stage"><span class="mono">3b · Unsure: a person checks</span><div class="lane" id="lane-rv"></div></div>
+        </div>
+      </div>
+      <figcaption class="mono" data-n="1">Real screens with example people. The pipeline shows how unclear mail is routed.</figcaption>
+    </figure>
+  </article>
+
+  <!-- Tensile -->
+  <article class="work flip rise" id="tensile" aria-labelledby="tensile-h">
+    <div class="copy">
+      <p class="tag mono"><span class="id">S-02</span><span>Solo build · Dec 2026</span><span class="live">Live</span></p>
+      <h3 id="tensile-h">Tensile</h3>
+      <p class="say">Pull strings out of thin air and play them with your fingers.</p>
+      <p>Your webcam tracks both hands. Pinch and pull, and a glowing string stays in the air. Swipe a fingertip through it and it rings. Guitar, harp, sitar and tabla, in front of a village crowd that claps when you play well.</p>
+      <p>In my degree, a cable under tension was a structural element. Here it's an instrument. <b>Every sound is synthesized from string physics in real time, with no samples.</b> Fast strums never skip a string, because each fingertip's path between frames is tested against every string.</p>
+      <ul class="stack"><li>MediaPipe</li><li>Computer vision</li><li>Web Audio</li><li>AudioWorklet</li><li>Karplus–Strong</li><li>Canvas 2D</li><li>0 dependencies</li></ul>
+      <div class="links"><a class="btn" href="https://tensile-kappa.vercel.app">Play it live</a><a class="txt" href="https://github.com/Pritam-chavhan/tensile">Code</a></div>
+    </div>
+    <figure class="fig tensile-fig">
+      <div class="frame">
+        <video id="tensile-video" muted loop playsinline preload="none" poster="/assets/img/tensile-poster.webp" aria-label="Tensile: pulling strings out of the air and playing them, guitar chords and the tabla">
+          <source src="/assets/img/tensile-demo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="scenes" aria-hidden="true">
+        <img src="/assets/img/scene-chaupal.webp" alt="" loading="lazy" width="480" height="270">
+        <img src="/assets/img/scene-paan.webp" alt="" loading="lazy" width="480" height="270">
+        <img src="/assets/img/scene-dhaba.webp" alt="" loading="lazy" width="480" height="270">
+        <img src="/assets/img/scene-bar.webp" alt="" loading="lazy" width="480" height="270">
+        <img src="/assets/img/scene-diwali.webp" alt="" loading="lazy" width="480" height="270">
+      </div>
+      <div class="harp">
+        <p class="mono" style="color:var(--dim)">Try it here: sweep across the strings</p>
+        <canvas id="harp" aria-label="Five strings you can pluck with your cursor or finger"></canvas>
+      </div>
+      <figcaption class="mono" data-n="2">Rendered from the app. Five stages, every one drawn in code.</figcaption>
+    </figure>
+  </article>
+
+  <!-- Mirro -->
+  <article class="work rise" id="mirro" aria-labelledby="mirro-h">
+    <div class="copy">
+      <p class="tag mono"><span class="id">S-03</span><span>Solo build · India AI Open, round 2</span><span class="live">Live</span></p>
+      <h3 id="mirro-h">Mirro</h3>
+      <p class="say">A whiteboard many people can use at once, with an AI facilitator.</p>
+      <p>Two people can type in the same note and both keep their words. Edits made offline merge when you're back. The AI sorts a messy board into themes, runs in a separate worker, has its output checked before it reaches the board, and anyone can undo it.</p>
+      <div class="facts">
+        <div><strong>0.6 s</strong><span>to open a 2,000-object board, once warm</span></div>
+        <div><strong>2</strong><span>servers kept in step through Redis</span></div>
+      </div>
+      <ul class="stack"><li>TypeScript</li><li>React</li><li>Node.js</li><li>WebSockets</li><li>Yjs (CRDT)</li><li>PostgreSQL</li><li>Redis</li><li>Gemini</li></ul>
+      <div class="links"><a class="btn" href="https://mirro-board.vercel.app">Open Mirro</a><a class="txt" href="https://mirro-board.vercel.app/watch">Watch the 3-minute film</a><a class="txt" href="https://github.com/Pritam-chavhan/mirro">Code</a></div>
+    </div>
+    <figure class="fig">
+      <div class="frame">
+        <div class="board" id="board" aria-label="Sticky notes on a whiteboard"></div>
+        <div class="board-bar"><span class="mono" style="color:var(--dim)">Launch feedback · 12 notes</span><button class="btn" id="sort" type="button">Ask the AI to sort them</button></div>
+      </div>
+      <figcaption class="mono" data-n="3">A small copy of the idea. The real board syncs live between people.</figcaption>
+    </figure>
+  </article>
+
+  <!-- Clause Finder -->
+  <article class="work flip rise" id="clause" aria-labelledby="clause-h">
+    <div class="copy">
+      <p class="tag mono"><span class="id">S-04</span><span>Solo build · civil engineering meets AI</span><span class="live">Live</span></p>
+      <h3 id="clause-h">Clause Finder</h3>
+      <p class="say">Ask Gujarat's building rules a question in plain words.</p>
+      <p>"Can I drain my roof onto my neighbour's plot?" Clause Finder answers in simple language and quotes the regulation. <b>Code checks every quote against the law word for word. If one doesn't match, you don't see the answer.</b> A second model call then checks that the clause really answers the question.</p>
+      <p>Adding a civil engineering term map to hybrid search lifted retrieval from 63% to 84%. The README reports the weak results too.</p>
+      <ul class="stack"><li>Python</li><li>BM25</li><li>Embeddings</li><li>Rank fusion</li><li>Gemini</li><li>Streamlit</li><li>GitHub Actions</li></ul>
+      <div class="links"><a class="btn" href="https://clause-finder.streamlit.app">Ask it a question</a><a class="txt" href="https://github.com/Pritam-chavhan/clause-finder">Code</a></div>
+    </div>
+    <figure class="fig">
+      <div class="frame">
+        <div class="qa">
+          <p class="q">Can I drain my roof onto my neighbour's plot?</p>
+          <div class="drafts" role="group" aria-label="Pick a draft answer to check">
+            <button type="button" data-d="0" aria-pressed="true">Draft A</button>
+            <button type="button" data-d="1" aria-pressed="false">Draft B</button>
+          </div>
+          <p class="quote" id="quote" aria-live="polite"></p>
+          <button class="btn" id="check" type="button" style="justify-self:start">Check the quote</button>
+          <p class="verdict" id="verdict" role="status">Pick a draft, then check its quote against clause 6.7.3.</p>
+        </div>
+        <div class="bars" id="bars" aria-label="Right clause in the top five, on 19 held-out questions">
+          <div><span>Keyword search</span><i style="--w:63%"></i><b>63%</b></div>
+          <div class="us"><span>Clause Finder</span><i style="--w:84%"></i><b>84%</b></div>
+        </div>
+      </div>
+      <figcaption class="mono" data-n="4">Draft B is a made-up misquote, to show what gets blocked. Bars: 19 held-out questions.</figcaption>
+    </figure>
+  </article>
+
+  <!-- MedRAG -->
+  <article class="work rise" id="medrag" aria-labelledby="medrag-h">
+    <div class="copy">
+      <p class="tag mono"><span class="id">S-05</span><span>Solo build · retrieval and evaluation</span></p>
+      <h3 id="medrag-h">MedRAG</h3>
+      <p class="say">616 guideline pages. It finds the one that answers you, or says it can't.</p>
+      <p>Two clinical guidelines, WHO malaria and the 2022 heart failure guideline, split into 1,382 chunks. A question is searched by meaning and by keyword, merged, reranked to five passages, and answered only from those, with the document and page. If the evidence isn't there, it says so.</p>
+      <div class="facts">
+        <div><strong>13/13</strong><span>test questions with a right page in the top five (v1: 10/13)</span></div>
+        <div><strong>0.846</strong><span>mean reciprocal rank (v1: 0.692)</span></div>
+      </div>
+      <ul class="stack"><li>Python</li><li>Sentence Transformers</li><li>BM25</li><li>Cross-encoder reranking</li><li>PyMuPDF</li><li>Gemini</li></ul>
+      <div class="links"><a class="btn" href="https://github.com/Pritam-chavhan/MedRAG">Read the code</a></div>
+      <p class="fine">Built for learning. It isn't medical advice. The test set is small and made by hand.</p>
+    </div>
+    <figure class="fig">
+      <div class="frame pages">
+        <div class="grid616" id="grid616" aria-hidden="true"></div>
+        <p class="legend mono"><span>WHO malaria · 478 pages</span><span class="l-hf">Heart failure · 138 pages</span><span class="l-hit">Cited page</span></p>
+        <div class="asks" id="asks" role="group" aria-label="Ask MedRAG"></div>
+        <p id="found" role="status">Every square is a page. Pick a question.</p>
+      </div>
+      <figcaption class="mono" data-n="5">Page numbers come from MedRAG's own answers to these questions.</figcaption>
+    </figure>
+  </article>
+
+  <div class="minis rise">
+    <a class="mini" href="https://scroll-wrapped.vercel.app">
+      <p class="mono" style="color:var(--hi)">S-06 · Live</p>
+      <h4>Scroll Wrapped</h4>
+      <p>A Wrapped-style recap of your Instagram data, with five meme characters. It reads your export inside the browser, so nothing is uploaded.</p>
+      <p class="mono"><b>JavaScript</b> · data parsing · zero cost to run</p>
+    </a>
+    <a class="mini" href="https://github.com/Pritam-chavhan/retail-promotions-sql">
+      <p class="mono" style="color:var(--hi)">S-07 · Code</p>
+      <h4>Retail promotions in SQL</h4>
+      <p>Did the promotions actually pay? A retail sales analysis written in SQL, from raw tables to the answer.</p>
+      <p class="mono"><b>SQL</b> · analytics</p>
+    </a>
+    <a class="mini" href="https://github.com/Pritam-chavhan/portfolio">
+      <p class="mono" style="color:var(--hi)">S-08 · Code</p>
+      <h4>This site</h4>
+      <p>Hand-written HTML, CSS and JavaScript with no framework. The cables are plucked strings, synthesized as you touch them.</p>
+      <p class="mono"><b>Canvas 2D</b> · Web Audio</p>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 02 TEAM ============ -->
+<section class="sheet" id="team" aria-labelledby="team-h">
+  <div class="sheet-head rise">
+    <p class="sheet-no">SHEET<b>02</b></p>
+    <h2 id="team-h">Built with a crew</h2>
+    <p>Projects with classmates at IIT Gandhinagar, from client-style briefs with real or supplied data. What the team achieved, and which part was mine.</p>
+  </div>
+  <div class="team">
+    <article class="rise">
+      <p class="mono" style="color:var(--dim)">Product and field owner</p>
+      <h4>Bank support triage</h4>
+      <p class="num">0 / 240</p><span>fraud messages missed. ₹3,201 per 1,000 messages, down from ₹12,000.</span>
+      <p><b>My part:</b> the PRD, the error analysis, the prediction tool with its safety tests, and a new test set of Indian banking messages with UPI, KYC and Hinglish. I made the ship call: the simpler model passed all five of the client's terms, and the neural one didn't.</p>
+      <a href="https://github.com/OmRohamare/Phish_and_Chips">See the project</a>
+    </article>
+    <article class="rise">
+      <p class="mono" style="color:var(--dim)">Modelling and cost rule</p>
+      <h4>Hotel overselling</h4>
+      <p class="num">€1.32M</p><span>cost over 486 hotel nights, against €4.83M with no extra rooms sold.</span>
+      <p><b>My part:</b> the cost rule with its tests, and building and comparing four forecasting methods. Logistic regression won. Random forest cost about the same but moved too many guests.</p>
+      <a href="https://github.com/OmRohamare/hotel-oversell">See the project</a>
+    </article>
+    <article class="rise">
+      <p class="mono" style="color:var(--dim)">Business analysis lead</p>
+      <h4>Kalpa Health bookings</h4>
+      <p class="num">74%</p><span>of the gap to plan came from the plan itself. 568,007 bookings analysed.</span>
+      <p><b>My part:</b> framing the question, the business analysis and the board presentation. The obvious suspect was a new booking system. The dates ruled it out.</p>
+      <a href="https://github.com/OmRohamare/Kalpa-Medical-Study">See the project</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 03 EXPERIENCE ============ -->
+<section class="sheet" id="history" aria-labelledby="history-h">
+  <div class="sheet-head rise">
+    <p class="sheet-no">SHEET<b>03</b></p>
+    <h2 id="history-h">Load history</h2>
+    <p>Where I've worked and competed, and the number each one moved.</p>
+  </div>
+  <div class="history">
+    <ol class="timeline rise">
+      <li><p class="when mono">Sep 2025</p><h4>Meesho DICE Challenge <span>· business track</span></h4><p>Interviewed <b>15+ stakeholders</b> and traced an estimated <b>20% leak</b> in sales value, then built a pilot-ready roadmap to fix it.</p></li>
+      <li><p class="when mono">Jul 2025</p><h4>MeitY product hackathon <span>· Government of India</span></h4><p>Ranked <b>7th in India</b> with a product roadmap for a medical tourism platform.</p></li>
+      <li><p class="when mono">Nov 2024 to Jan 2025</p><h4>Intervue <span>· product operations intern</span></h4><p>Automated onboarding: <b>66% less operational workload</b> and <b>40% fewer interview drop-offs.</b></p></li>
+      <li><p class="when mono">Nov 2023 to Sep 2024</p><h4>Team Innovation <span>· growth and product operations</span></h4><p>Tracked the metrics behind <b>₹20 lakh+ of daily business</b> and grew reach past <b>25,000 customers.</b></p></li>
+    </ol>
+    <aside class="edu rise" aria-label="Education">
+      <p class="mono" style="color:var(--hi)">Education</p>
+      <h4>IIT Gandhinagar</h4>
+      <p>PG Diploma in AI-ML and Agentic AI. Full time, until March 2027.</p>
+      <p class="arrow mono">↑ from</p>
+      <h4>TCET, Mumbai</h4>
+      <p>B.Tech in Civil Engineering, 2025. Structural analysis, materials, and a habit of checking that things hold.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 04 SKILLS ============ -->
+<section class="sheet" id="skills" aria-labelledby="skills-h">
+  <div class="sheet-head rise">
+    <p class="sheet-no">SHEET<b>04</b></p>
+    <h2 id="skills-h">Bill of materials</h2>
+    <p>Every skill, and the work that proves it. Point at a row to see where it's used.</p>
+  </div>
+  <div class="bom rise">
+    <table id="bom">
+      <caption class="sr">Skills against the projects that use them</caption>
+      <thead><tr><th scope="col"><span class="sr">Skill</span></th><th scope="col">KNOT</th><th scope="col">Tensile</th><th scope="col">Mirro</th><th scope="col">Clause Finder</th><th scope="col">MedRAG</th><th scope="col">Bank triage</th><th scope="col">Hotel</th><th scope="col">Kalpa</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <ul class="tools rise" aria-label="Tools">
+    <li>Python</li><li>SQL</li><li>TypeScript</li><li>JavaScript</li><li>pandas</li><li>scikit-learn</li><li>PyTorch</li><li>Next.js</li><li>React</li><li>Node.js</li><li>PostgreSQL</li><li>Supabase</li><li>Redis</li><li>Gemini and Claude APIs</li><li>Sentence Transformers</li><li>MediaPipe</li><li>Web Audio</li><li>Power BI</li><li>Excel</li><li>Git and GitHub Actions</li><li>User research</li><li>PRDs</li><li>Product analytics</li>
+  </ul>
+</section>
+
+<!-- ============ 05 CONTACT ============ -->
+<section class="sheet" id="contact" aria-labelledby="contact-h">
+  <div class="signoff rise">
+    <p class="mono" style="color:var(--hi)">Sheet 05 · Sign-off</p>
+    <h2 id="contact-h">Got a heavy problem?</h2>
+    <p>I'd like to hear about it. I'm happiest where product, data and AI meet, and I build the thing myself.</p>
+    <div class="links">
+      <a class="btn" href="mailto:pritam14chavhan@gmail.com">pritam14chavhan@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/pritam-chavhan-8581b6421">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Pritam-chavhan">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="titleblock">
+    <div>Project<b>Portfolio</b></div>
+    <div>Drawn<b>P. Chavhan</b></div>
+    <div>Checked<b>In production</b></div>
+    <div>Location<b>Gandhinagar</b></div>
+    <div>Scale<b>1 : 1</b></div>
+    <div>Rev<b id="rev2">Dec 2026</b></div>
+  </div>
+  <p>Hand-written HTML, CSS and JavaScript, no framework. The bridge's cables and Tensile's strings are synthesized live with Web Audio. Typeface: Overpass, drawn from the US highway sign alphabet.</p>
+</footer>
+
+<dialog id="sheet" aria-labelledby="qh">
+  <button id="close" class="pill" type="button">Close</button>
+  <h2 id="qh">Pritam in 30 seconds</h2>
+  <p>AI engineer and product builder. Civil engineer by degree (B.Tech 2025), now in a full-time PG Diploma in AI-ML and Agentic AI at IIT Gandhinagar until March 2027. Founder of KNOT.</p>
+  <h3>Built</h3>
+  <ul>
+    <li><a href="https://knot-tau.vercel.app"><b>KNOT</b></a>: campus events and networking, live at IIT Gandhinagar. Product, design and code.</li>
+    <li><a href="https://tensile-kappa.vercel.app"><b>Tensile</b></a>: play strings in mid-air with hand tracking and synthesized string physics.</li>
+    <li><a href="https://mirro-board.vercel.app"><b>Mirro</b></a>: realtime whiteboard with an AI facilitator.</li>
+    <li><a href="https://clause-finder.streamlit.app"><b>Clause Finder</b></a>: building rules in plain words, every quote checked. 63% to 84% retrieval.</li>
+    <li><a href="https://github.com/Pritam-chavhan/MedRAG"><b>MedRAG</b></a>: guideline search that cites the page. 13 of 13 test questions.</li>
+  </ul>
+  <h3>Worked</h3>
+  <ul>
+    <li><b>Intervue</b>, product operations intern: 66% less operational workload, 40% fewer interview drop-offs.</li>
+    <li><b>Team Innovation</b>, growth and product operations: reach past 25,000 customers.</li>
+    <li><b>MeitY product hackathon</b>: 7th in India. <b>Meesho DICE Challenge</b>: 15+ stakeholder interviews.</li>
+  </ul>
+  <h3>Works with</h3>
+  <p>RAG, LLM evaluation, AI pipelines, Python, SQL, TypeScript, Next.js, PostgreSQL. User research, PRDs, product analytics.</p>
+  <div class="links" style="margin-top:20px"><a class="btn" href="mailto:pritam14chavhan@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/pritam-chavhan-8581b6421">LinkedIn</a><a class="btn ghost" href="https://github.com/Pritam-chavhan">GitHub</a></div>
+</dialog>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
