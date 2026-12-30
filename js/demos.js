@@ -128,7 +128,7 @@ export function mirro () {
   const COLORS = ['#FFE27A', '#FFB7C9', '#A8DBFF', '#B8F0C2']
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const scatter = NOTES.map(() => [rnd(), rnd(), (rnd() - .5) * 14])
-  const els = NOTES.map(([t], i) => { const n = document.createElement('div'); n.className = 'note'; n.textContent = t; n.style.background = COLORS[(i * 3) % 4]; board.append(n); return n })
+  const els = NOTES.map(([t], i) => { const n = document.createElement('div'); n.className = 'note'; n.textContent = t; n.style.background = COLORS[(i * 3 + Math.floor(i / 4)) % 4]; board.append(n); return n })
   const heads = THEMES.map(t => { const h = document.createElement('div'); h.className = 'theme'; h.textContent = t; board.append(h); return h })
   const cursor = document.createElement('div'); cursor.className = 'cursor'; cursor.textContent = 'Ananya'; board.append(cursor)
   let sorted = false
@@ -229,7 +229,7 @@ export function medrag () {
     idx.forEach(j => cells[j].classList.add('hit'))
     const name = doc === 'hf' ? 'the 2022 heart failure guideline' : 'the WHO malaria guideline'
     const list = pages.length > 1 ? `pages ${pages.slice(0, -1).join(', ')} and ${pages.at(-1)}` : `page ${pages[0]}`
-    found.textContent = `Answer cited from ${name}, ${list}.`
+    found.textContent = `Found in ${name}, ${list}.`
   }
 }
 

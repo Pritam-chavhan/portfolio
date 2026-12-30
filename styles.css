@@ -21,6 +21,7 @@ body{overflow-x:clip;min-height:100vh;
   background-blend-mode:normal}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(4,12,34,.55));z-index:-1}
 img,video,canvas{display:block;max-width:100%}
+img{height:auto}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--hi);outline-offset:3px;border-radius:6px}
@@ -158,7 +159,7 @@ h3{font-weight:900;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1;letter-spa
 /* Tensile */
 .tensile-fig video,.tensile-fig .poster{width:100%;aspect-ratio:16/9;object-fit:cover;background:#120b1c}
 .scenes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-.scenes img{border-radius:6px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.scenes img{width:100%;height:auto;border-radius:6px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
 .harp{margin-top:14px;border:1px dashed var(--line-2);border-radius:12px;padding:10px 12px}
 .harp canvas{width:100%;height:84px;touch-action:pan-y;cursor:crosshair}
 
@@ -238,7 +239,8 @@ h3{font-weight:900;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1;letter-spa
 .timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border:2px solid var(--hi);border-radius:2px;background:var(--paper);transform:rotate(45deg)}
 .timeline .when{color:var(--dim)}
 .timeline h4{font-size:1.18rem;font-weight:900;margin-top:2px}
-.timeline h4 span{font-weight:400;color:var(--soft);font-size:1rem}
+.timeline h4 span{font-weight:400;color:var(--soft);font-size:1rem;margin-left:.35em}
+.timeline h4 span::before{content:"/";margin-right:.45em;color:var(--dim)}
 .timeline p{color:var(--soft);margin-top:4px}
 .timeline p b{color:var(--ink);font-weight:600}
 .edu{border:1px solid var(--line-2);border-radius:var(--r);padding:22px;background:rgba(13,36,88,.5);align-self:start}
