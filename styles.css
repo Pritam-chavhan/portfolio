@@ -55,13 +55,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 #bridge{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
-.hero-copy{position:relative;z-index:2;padding:clamp(96px,14vh,150px) var(--pad) 0;max-width:min(760px,58vw);pointer-events:none}
+.hero-copy{position:relative;z-index:2;padding:clamp(88px,12vh,140px) var(--pad) 0;max-width:min(640px,44vw);box-sizing:content-box;pointer-events:none}
 .hero-copy :is(a,button){pointer-events:auto}
 .eyebrow{color:var(--hi);margin-bottom:18px;display:flex;gap:10px;align-items:center}
 .eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
-h1{font-weight:900;font-size:clamp(3rem,7.6vw,7.4rem);line-height:.86;letter-spacing:-.035em}
+h1{font-weight:900;font-size:clamp(3rem,6.8vw,6.6rem);line-height:.86;letter-spacing:-.035em}
 .role{margin-top:18px;font-family:var(--mono);font-size:clamp(.72rem,.95vw,.86rem);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
-.lead{margin-top:18px;font-size:clamp(1.08rem,1.5vw,1.36rem);line-height:1.45;color:var(--soft);max-width:36em}
+.lead{margin-top:18px;font-size:clamp(1.05rem,1.35vw,1.28rem);line-height:1.45;color:var(--soft);max-width:36em}
 .lead b{color:var(--ink);font-weight:600}
 .hero .links{margin-top:26px}
 .hero-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 var(--pad) 22px;pointer-events:none;grid-row:3}

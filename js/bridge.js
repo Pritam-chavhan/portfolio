@@ -39,7 +39,7 @@ export function bridge (canvas, { readout, calm }) {
   let W = 0, H = 0, dpr = 1, G = null, cables = [], t0 = performance.now(), visible = true, raf = 0
   const ptr = { x: -1, y: -1, px: -1, py: -1, pt: 0, in: false }
   const labels = [] // {c, born}
-  let truck = null, lastTouch = performance.now(), intro = calm ? 1 : 0
+  let truck = null, lastTouch = performance.now(), intro = calm ? 2 : 0
 
   function layout () {
     const r = canvas.getBoundingClientRect()
@@ -47,20 +47,22 @@ export function bridge (canvas, { readout, calm }) {
     W = r.width; H = r.height
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
     const narrow = W < 760
-    const deckY = narrow ? H * .74 : H * .78
-    const tx = narrow ? W * .58 : W * .7
-    const top = narrow ? H * .05 : H * .17
+    const deckY = narrow ? H * .74 : H * .72
+    const tx = narrow ? W * .58 : W * .73
+    const top = narrow ? H * .05 : H * .15
     const xL = narrow ? -W * .05 : W * .015, xR = narrow ? W * 1.05 : W * .985
     const gap = narrow ? W * .07 : W * .045
-    G = { narrow, deckY, tx, top, xL, xR, waterY: deckY + (narrow ? H * .13 : H * .11), deckH: narrow ? 6 : 9 }
+    // on wide screens the main span starts right of the text, with approach spans to its left
+    const far = narrow ? xL + W * .1 : W * .43
+    G = { narrow, deckY, tx, top, xL, xR, far, waterY: deckY + (narrow ? H * .13 : H * .09), deckH: narrow ? 6 : 9 }
     const old = cables
     cables = []
     const make = (list, side) => list.forEach(([skill, where], i) => {
       const n = list.length, k = i / (n - 1)
       // the outermost cable leaves the top of the pylon, the inner ones lower down
       const ay = mix(top + H * .025, top + (deckY - top) * .36, k)
-      const far = side < 0 ? xL + W * (narrow ? .1 : .07) : xR - W * (narrow ? .08 : .05)
-      const bx = mix(far, tx + side * gap, k)
+      const end = side < 0 ? G.far : xR - W * (narrow ? .08 : .04)
+      const bx = mix(end, tx + side * gap, k)
       cables.push({ skill, where, side, ax: tx, ay, bx, by: deckY, amp: 0, born: -9, sign: 1, last: 0, load: 0, shown: 0 })
     })
     make(MAIN, -1); make(BACK, 1)
@@ -141,7 +143,7 @@ export function bridge (canvas, { readout, calm }) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, W, H)
     const { deckY, tx, top, xL, xR, waterY, deckH, narrow } = G
-    if (!calm) intro = clamp(intro + 1 / 80)
+    if (!calm) intro = clamp(intro + 1 / 80, 0, 2)
     const ease = x => 1 - (1 - clamp(x)) ** 3
 
     // centre line of the pylon, dash-dot like a drawing
@@ -166,6 +168,15 @@ export function bridge (canvas, { readout, calm }) {
       hatch(Math.min(x0, x1) - 20, deckY + deckH, Math.max(x0, x1) + 20, waterY + 22)
     }
     ab(xL - 40, xL + W * .02, false); ab(xR - W * .02, xR + 40, true)
+
+    // approach spans: plain piers carrying the deck to where the cables start
+    const piers = Math.max(0, Math.round((G.far - xL) / (W * .11)) - 1)
+    for (let i = 1; i <= piers; i++) {
+      const x = mix(xL + W * .02, G.far, i / (piers + 1)), w = narrow ? 5 : 7
+      ctx.strokeStyle = 'rgba(234,241,255,.6)'; ctx.lineWidth = 1.2
+      ctx.beginPath(); ctx.rect(x - w / 2, deckY + deckH + sag(x), w, waterY + 22 - deckY - deckH - sag(x)); ctx.stroke()
+      ctx.beginPath(); ctx.rect(x - w * 1.8, waterY + 22, w * 3.6, 7); ctx.stroke()
+    }
 
     // pylon: a tall tower, legs to the river bed
     const pw = narrow ? 7 : 10, ph = ease(intro * 1.6)
@@ -237,8 +248,8 @@ export function bridge (canvas, { readout, calm }) {
 
     // dimension line under the river: where this bridge goes
     if (!narrow || W > 420) {
-      const dy = waterY + (narrow ? 50 : 56), x0 = xL + W * .02, x1 = xR - W * .02
-      if (dy < H - 8) {
+      const dy = waterY + (narrow ? 50 : 52), x0 = xL + W * .02, x1 = xR - W * .02
+      if (dy < H - (narrow ? 8 : 74)) {
         ctx.strokeStyle = 'rgba(180,205,255,.5)'; ctx.lineWidth = 1
         line(x0, dy, x1, dy); line(x0, dy - 6, x0, dy + 6); line(x1, dy - 6, x1, dy + 6)
         const ar = (x, d) => { ctx.beginPath(); ctx.moveTo(x, dy); ctx.lineTo(x + d * 8, dy - 3); ctx.lineTo(x + d * 8, dy + 3); ctx.closePath(); ctx.fillStyle = 'rgba(180,205,255,.7)'; ctx.fill() }
@@ -269,11 +280,13 @@ export function bridge (canvas, { readout, calm }) {
       ctx.font = mono(narrow ? 9 : 10)
       const w2 = l.quiet ? 0 : ctx.measureText(c.where).width
       const bw = Math.max(w1, w2) + 20, bh = l.quiet ? 26 : 42
-      let bx = c.side < 0 ? mx - bw - 14 : mx + 14, byy = my - bh / 2
+      // main span: above the cable, clear of the text. back span: to its right
+      let bx = c.side < 0 ? mx - bw / 2 : mx + 14, byy = c.side < 0 ? my - bh - 16 : my - bh / 2
       bx = clamp(bx, 6, W - bw - 6)
       ctx.fillStyle = 'rgba(10,28,69,.92)'; ctx.strokeStyle = 'rgba(255,182,39,.85)'; ctx.lineWidth = 1
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, byy, bw, bh, 6) : ctx.rect(bx, byy, bw, bh); ctx.fill(); ctx.stroke()
-      ctx.strokeStyle = 'rgba(255,182,39,.6)'; line(c.side < 0 ? bx + bw : bx, my, mx, my)
+      ctx.strokeStyle = 'rgba(255,182,39,.6)'
+      if (c.side < 0) line(mx, byy + bh, mx, my); else line(bx, my, mx, my)
       text(c.skill, bx + 10, byy + (l.quiet ? 17 : 18), `600 ${narrow ? 13 : 15}px Overpass,sans-serif`, '#EAF1FF')
       if (!l.quiet) text(c.where, bx + 10, byy + 33, mono(narrow ? 9 : 10), 'rgba(180,205,255,.85)')
       ctx.globalAlpha = 1
@@ -283,7 +296,7 @@ export function bridge (canvas, { readout, calm }) {
   // a gentle sweep after the drawing appears, so people see the cables move
   let swept = calm
   function maybeAuto (now) {
-    if (!swept && intro >= 1) {
+    if (!swept && intro >= 1.7) {
       swept = true
       cables.forEach((c, i) => setTimeout(() => ring(c, performance.now(), .35, 1, true), 260 + i * 70))
     }
