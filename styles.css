@@ -290,3 +290,9 @@ dialog b{color:var(--ink)}
 .rise.in{opacity:1;transform:none}
 .no-js .rise{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
+
+/* Project names link to the live app or the code */
+.tlink { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s ease, color .2s ease; }
+.tlink::after { content: "\2197"; font-size: .55em; margin-left: .25em; vertical-align: .55em; opacity: .55; transition: opacity .2s ease; }
+.tlink:hover, .tlink:focus-visible { color: var(--amber, #ffb627); background-size: 100% 2px; }
+.tlink:hover::after, .tlink:focus-visible::after { opacity: 1; }
